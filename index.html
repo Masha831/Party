@@ -11,9 +11,11 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 #go{position:fixed;inset:0;border:0;width:100%;background:rgba(28,6,32,.62);color:#fbeedd;font:inherit;font-size:clamp(28px,8vw,46px);line-height:1.25;cursor:pointer;transition:opacity .8s}
 #go span{display:block;margin:18px auto 0;font-size:20px;color:#f3c4d6}
 #cap{position:fixed;left:0;right:0;top:max(26px,4.5dvh);text-align:center;color:#fff3e2;font-size:clamp(22px,6.5vw,40px);line-height:1.27;text-shadow:0 2px 6px #2a0733,0 0 22px #2a0733,0 0 40px #2a0733;pointer-events:none;padding:0 14px;text-wrap:balance;animation:bob 5s ease-in-out infinite}
-#fl{position:fixed;left:0;right:0;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 56px);display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
-.f{width:19.4vw;max-width:130px;transform-origin:50% 100%;transform:scale(0);transition:transform 1.5s cubic-bezier(.25,1.35,.45,1)}.f.up{transform:none}
-@media(min-aspect-ratio:11/10){#fl{display:none}#cap{top:auto!important;bottom:84px}}
+#big{position:fixed;left:0;right:0;top:max(88px,11.5dvh);display:flex;justify-content:center;gap:.03em;pointer-events:none;font:bold min(66vw,33dvh)/.8 'Times New Roman','Noto Serif',serif;font-variant-numeric:lining-nums;filter:drop-shadow(0 0 10px #ffc866) drop-shadow(0 0 34px #ff9d5c)}
+#big i{font-style:normal;padding:.06em .02em;color:transparent;background:linear-gradient(105deg,#ffb94a 0 30%,#fff 44%,#ffe9b0 52%,#ffc35c 66% 100%) 0/260% 100%;-webkit-background-clip:text;background-clip:text;transform:scale(0) rotate(-14deg);opacity:0}
+#big.on i{animation:pop 1s cubic-bezier(.2,1.6,.4,1) forwards,shine 2.2s linear infinite}#big.on i+i{animation-delay:.28s,0s}
+@keyframes pop{to{transform:none;opacity:1}}@keyframes shine{from{background-position:130% 0}to{background-position:-30% 0}}
+@media(min-aspect-ratio:11/10){#big{top:16dvh;justify-content:space-between;padding:0 7vw;font-size:52dvh}#cap{top:auto!important;bottom:84px}}
 #cap.big{font-size:clamp(30px,9vw,58px)}
 #cap b{display:inline-block;font-weight:400;opacity:0;transform:translateY(34px) scale(.8);animation:fly .8s cubic-bezier(.2,.9,.3,1.15) forwards}
 #cap.out{opacity:0;transform:translateY(-26px);transition:opacity .45s,transform .45s;animation:none}
@@ -22,7 +24,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 @media(prefers-reduced-motion:reduce){#cap,#cap b{animation-duration:.01s;animation-iteration-count:1}}
 #mu{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));min-height:48px;padding:0 22px;border:1px solid #f3c4d6;border-radius:24px;background:rgba(58,10,68,.82);color:#fdeedd;font:18px Georgia,serif;cursor:pointer;white-space:nowrap}
 #mu[hidden]{display:none}#mu:focus-visible,#go:focus-visible{outline:3px solid #ffd9b8;outline-offset:3px}
-</style></head><body><div id="st"><img class="b on" alt="" src="scene-1.jpg"><video class="s on" muted loop playsinline preload="auto" poster="scene-1.jpg" src="scene-1.mp4"></video><img class="b" alt="" src="scene-2.jpg"><video class="s" muted loop playsinline preload="auto" poster="scene-2.jpg" src="scene-2.mp4"></video><img class="b" alt="" src="scene-3.jpg"><video class="s" muted loop playsinline preload="auto" poster="scene-3.jpg" src="scene-3.mp4"></video></div><div id="fl"><img class="f" alt="" src="pot-3.webp"><img class="f" alt="" src="pot-1.webp"><img class="f" alt="" src="pot-5.webp"><img class="f" alt="" src="pot-2.webp"><img class="f" alt="" src="pot-4.webp"></div><canvas id="c"></canvas><div id="cap" aria-live="polite"></div>
+</style></head><body><div id="st"><img class="b on" alt="" src="scene-1.jpg"><video class="s on" muted loop playsinline preload="auto" poster="scene-1.jpg" src="scene-1.mp4"></video><img class="b" alt="" src="scene-2.jpg"><video class="s" muted loop playsinline preload="auto" poster="scene-2.jpg" src="scene-2.mp4"></video><img class="b" alt="" src="scene-3.jpg"><video class="s" muted loop playsinline preload="auto" poster="scene-3.jpg" src="scene-3.mp4"></video></div><div id="big" aria-hidden="true"><i>7</i><i>0</i></div><canvas id="c"></canvas><div id="cap" aria-live="polite"></div>
 <button id="go">Галя, сегодня<br>концерт для тебя!<span>Нажми, чтобы начать</span></button>
 <button id="mu" hidden>Включить музыку</button>
 <audio id="a" muted preload="auto" src="song.mp3"></audio>
@@ -37,20 +39,18 @@ addEventListener('resize',()=>{size();if(!on)camera(0,0)});size();
 const add=o=>{if(P.length<900)P.push(Object.assign({vx:0,vy:0,g:0,r:2,t:0,life:1.5,col:pick(COL),k:'dot',rot:R(0,6)},o))};
 function star(px,py,r,n){x.beginPath();for(let i=0;i<n*2;i++){const q=i%2?r*(n==4?.18:.45):r,b=i*Math.PI/n;x.lineTo(px+Math.sin(b)*q,py-Math.cos(b)*q)}x.closePath();x.fill()}
 function burst(px,py,n,notes){for(let i=0;i<n;i++){const b=R(0,6.28),v=R(40,250);add({x:px,y:py,vx:Math.cos(b)*v,vy:Math.sin(b)*v-50,g:150,r:R(2,8),life:R(.8,1.9),k:notes&&i%3==0?'note':pick(['dot','spark','star'])})}add({x:px,y:py,r:38,life:.7,k:'spark',col:'#fff6e6'})}
-function word(t){const o=document.createElement('canvas');o.width=200;o.height=110;const y=o.getContext('2d');y.font='bold 100px Georgia,serif';y.textAlign='center';y.fillText(t,100,88);const d=y.getImageData(0,0,200,110).data,z=Math.min(W,H*2/3)*.62/200;
-for(let j=0;j<110;j+=6)for(let i=0;i<200;i+=6)if(d[(j*200+i)*4+3]>120)add({x:W/2+R(-W/2,W/2),y:H+20,tx:W/2+(i-100)*z,ty:H-190-Math.max(60,50*z)+(j-55)*z,r:R(4,8),life:R(3.6,4.4),k:'spark',col:pick(['#fff6e6','#ffd9b8','#f7c6dc'])})}
-function tap(px,py){taps++;const X=cam.x+(px-W/2)/cam.k,u=si==1?(X>480&&X<860):X>560;burst(px,py,calm?12:34,u);if(taps%7==0)word('70')}
+function tap(px,py){taps++;const X=cam.x+(px-W/2)/cam.k,u=si==1?(X>480&&X<860):X>560;burst(px,py,calm?12:34,u);if(taps%7==0)fountain()}
 addEventListener('pointerdown',e=>{if(!on||e.target===mu)return;down=true;lx=e.clientX;ly=e.clientY;tap(lx,ly)});
 addEventListener('pointerup',()=>down=false);addEventListener('pointercancel',()=>down=false);
 addEventListener('pointermove',e=>{if(!on||!down)return;if(Math.hypot(e.clientX-lx,e.clientY-ly)>9){lx=e.clientX;ly=e.clientY;for(let i=0;i<4;i++)add({x:lx+R(-8,8),y:ly+R(-8,8),vy:R(10,60),r:R(2,7),life:R(.6,1.3),k:pick(['spark','dot'])})}});
 const V=[[0, "Галя, с 70-летием!", 0], [3.6, "Желаю тебе ещё столько же лет приключений!", 0], [8.5, "Пусть всё, что ты сажаешь, цветёт и радует тебя!", 0], [13.9, "Пусть впереди будет много путешествий, концертов и новых открытий!", 0], [20.7, "Желаю тебе неиссякаемой энергии, хотя, кажется, её у тебя больше, чем у всех нас вместе взятых!", 1], [29.7, "Продолжай удивлять окружающих своим шпагатом!", 2], [34.9, "Пусть Киркоров почаще радует концертами, а любимый киса — своим присутствием!", 1], [42.5, "Спасибо, что научила меня с любопытством смотреть на мир и не бояться пробовать новое.", 0], [50.8, "Оставайся такой же активной, красивой, самостоятельной и неугомонной!", 0], [57.8, "Мы тобой очень гордимся!", 2], [61.4, "Ты у нас единственная и неповторимая!", 2], [66.0, "С юбилеем!", 2]],END=72.1;
 // camera: [time, centre x in the 1280x720 clip, visible width (0 = fill the screen)]
 const CAM=[[632,690],[640,520],[640,520]];
-let ci=-1,si=-1,cam={x:640,k:1,y:0};const F=[...document.querySelectorAll('.f')],B=[...document.querySelectorAll('.b')];
+let ci=-1,si=-1,cam={x:640,k:1,y:0};const big=document.getElementById('big'),B=[...document.querySelectorAll('.b')];
 const ease=q=>q*q*(3-2*q);
 function camera(t,i){const full=Math.min(1280,720*W/H);let w=W<H*1.1?Math.max(full,CAM[i][1]):full,x=W<H*1.1?CAM[i][0]:640;
-x=Math.max(w/2,Math.min(1280-w/2,x));const k=W/w,h=720*k,y=h>=H?(H-h)*(W<H*1.1?.5:.25):(H-h)*.56;cam={x,k,y};
-S.forEach((s,j)=>{if(j==i){s.style.transform=`translate(${W/2-x*k}px,${y}px) scale(${k})`;s.classList.toggle('fade',h<H-2)}})}
+x=Math.max(w/2,Math.min(1280-w/2,x));const k=W/w,h=720*k,y=h>=H?(H-h)*(W<H*1.1?.5:.25):(H-h)*.56;const last=V[V.length-1][0],m=W<H*1.1?ease(Math.max(0,Math.min(1,(t-last+.7)/1.4))):0;const Y=y+(Math.max(y,H-h+H*.02)-y)*m;cam={x,k,y:Y};
+S.forEach((s,j)=>{if(j==i){s.style.transform=`translate(${W/2-x*k}px,${Y}px) scale(${k})`;s.classList.toggle('fade',h<H-2)}})}
 const at=(X,Y)=>[W/2+(X-cam.x)*cam.k,cam.y+Y*cam.k];
 function say(v){cap.classList.add('out');setTimeout(()=>{cap.className=v==V[0]||v==V[11]?'big':'';let n=0;cap.replaceChildren();[v[1]].forEach((l,k)=>{if(k)cap.append(document.createElement('br'));l.split(' ').forEach((w,m)=>{if(m)cap.append(' ');const b=document.createElement('b');b.textContent=w;b.style.animationDelay=n++*.075+'s';cap.append(b)})});
 for(let i=0;i<(calm?8:26);i++)setTimeout(()=>add({x:W/2+R(-.4,.4)*Math.min(W,620),y:R(20,120),vy:R(8,40),r:R(3,9),life:R(.7,1.5),k:'spark'}),i*35)},ci?430:0)}
@@ -58,8 +58,7 @@ function fountain(){if(calm)return;for(const q of[.04,.96])for(let n=0;n<70;n++)
 function show(t){let n=0;V.forEach((v,k)=>{if(t>=v[0])n=k});const i=V[n][2];
 if(i!=si){const first=si<0;si=i;[S,B].forEach(l=>l.forEach((s,k)=>{s.classList.toggle('on',k==i);if(s.play)k==i?s.play().catch(()=>{}):setTimeout(()=>{if(si!=k)s.pause()},1200)}));fountain();
 if(!first)for(let q=0;q<(calm?14:70);q++)add({x:R(0,W),y:R(-H*.5,-5),vx:R(-25,25),vy:R(110,230),r:R(4,8),life:R(3,6),k:'conf'})}
-camera(t,i);F.forEach((f,k)=>{const o=t>=5+k*8;if(o&&!f.classList.contains('up')){const b=f.getBoundingClientRect();if(b.width)for(let q=0;q<22;q++)add({x:b.left+R(0,b.width),y:b.bottom-R(0,b.height),vy:R(-70,-10),r:R(3,8),life:R(.8,1.8),k:'spark'})}f.classList.toggle('up',o)});
-if(n!=ci){ci=n;say(V[n]);if(n==V.length-1){word('70');fountain();setTimeout(fountain,1700)}}}
+camera(t,i);if(n!=ci){ci=n;if(n<V.length-1)big.classList.remove('on');say(V[n]);if(n==V.length-1){big.classList.add('on');for(let q=0;q<4;q++)setTimeout(()=>burst(W*R(.15,.85),H*R(.13,.34),calm?8:45),q*420);fountain();setTimeout(fountain,1700)}}}
 function frame(ms){const dt=Math.min(.05,(ms-last)/1000||0);last=ms;x.clearRect(0,0,W,H);if(on)show(a.currentTime);
 if(on&&!calm&&si<2&&Math.random()<dt*3.2){const[p,q]=si?at(690,350):at(815,430);if(p>0&&p<W)add({x:p,y:q,vx:R(-45,45),vy:R(-120,-60),r:R(4,10),life:R(1.6,2.8),k:pick(['note','note','heart'])})}
 if(ms>next){next=ms+(calm?700:R(70,190));add({x:R(0,W),y:-10,vx:R(-12,12),vy:R(35,95),r:R(1.5,5),life:R(5,10),k:pick(['dot','spark','spark','star'])});if(Math.random()<.13)add({x:R(0,W),y:R(0,H*.6),r:R(12,26),life:1.3,k:'spark',col:'#fff6e6'})}
@@ -71,5 +70,5 @@ x.globalAlpha=1;x.globalCompositeOperation='source-over';requestAnimationFrame(f
 camera(0,0);requestAnimationFrame(frame);
 mu.onclick=()=>{a.muted=!a.muted;mu.textContent=a.muted?'Включить музыку':'Выключить музыку'};
 go.onclick=e=>{on=true;mu.hidden=false;ci=-1;go.style.opacity=0;go.style.pointerEvents='none';a.currentTime=0;a.play().catch(()=>{});burst(e.clientX||W/2,e.clientY||H/2,70,true)};
-a.onended=()=>{on=false;cap.className='out';F.forEach(f=>f.classList.remove('up'));go.innerHTML='Галя, на бис!<span>Нажми, чтобы повторить</span>';go.style.opacity=1;go.style.pointerEvents='auto'};
+a.onended=()=>{on=false;cap.className='out';go.innerHTML='Галя, на бис!<span>Нажми, чтобы повторить</span>';go.style.opacity=1;go.style.pointerEvents='auto'};
 </script></body></html>
