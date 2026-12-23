@@ -26,10 +26,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 #mu.off{opacity:0;transform:translate(-50%,110px);pointer-events:none;visibility:hidden;transition:opacity .6s,transform .6s,visibility 0s .6s}
 #mu:focus-visible,#go:focus-visible{outline:3px solid #ffd9b8;outline-offset:3px}
 #hint{position:fixed;left:0;right:0;bottom:max(104px,calc(env(safe-area-inset-bottom) + 104px));text-align:center;color:#fff3e2;font-size:21px;text-shadow:0 1px 6px #1c0620,0 0 14px #1c0620;opacity:0;transition:opacity .7s;pointer-events:none}
-</style></head><body><div id="st"><img class="b on" alt="" src="scene-1.jpg?v=15"><video class="s on" muted loop playsinline preload="auto" poster="scene-1.jpg?v=15" src="scene-1.mp4?v=15"></video><img class="b" alt="" src="scene-2.jpg?v=15"><video class="s" muted loop playsinline preload="auto" poster="scene-2.jpg?v=15" src="scene-2.mp4?v=15"></video><img class="b" alt="" src="scene-3.jpg?v=15"><video class="s" muted loop playsinline preload="auto" poster="scene-3.jpg?v=15" src="scene-3.mp4?v=15"></video></div><div id="big" aria-hidden="true"><i>7</i><i>0</i></div><canvas id="c"></canvas><div id="cap" aria-live="polite"></div>
+</style></head><body><div id="st"><img class="b on" alt="" src="scene-1.jpg?v=16"><video class="s on" muted loop playsinline preload="auto" poster="scene-1.jpg?v=16" src="scene-1.mp4?v=16"></video><img class="b" alt="" src="scene-2.jpg?v=16"><video class="s" muted loop playsinline preload="auto" poster="scene-2.jpg?v=16" src="scene-2.mp4?v=16"></video><img class="b" alt="" src="scene-3.jpg?v=16"><video class="s" muted loop playsinline preload="auto" poster="scene-3.jpg?v=16" src="scene-3.mp4?v=16"></video></div><div id="big" aria-hidden="true"><i>7</i><i>0</i></div><canvas id="c"></canvas><div id="cap" aria-live="polite"></div>
 <button id="go">Галя, сегодня<br>концерт для тебя!<span>Нажми на экран</span></button>
 <div id="hint">Нажимай на экран!</div>
-<audio id="a" muted preload="auto" src="song.mp3?v=15"></audio>
+<audio id="a" muted preload="auto" src="song.mp3?v=16"></audio>
 <button id="mu">Включить музыку</button>
 <script>
 const c=document.getElementById('c'),x=c.getContext('2d'),a=document.getElementById('a'),st=document.getElementById('st'),go=document.getElementById('go'),cap=document.getElementById('cap'),mu=document.getElementById('mu');a.muted=true;
@@ -52,7 +52,7 @@ addEventListener('pointermove',e=>{if(!on||!down)return;if(!sp.to&&Math.hypot(e.
 const V=[[0, "Галя, с 70-летием!", 0], [3.6, "Желаю тебе ещё столько же лет приключений!", 0], [8.5, "Пусть всё, что ты сажаешь, цветёт и радует тебя!", 0], [13.9, "Пусть впереди будет много путешествий, концертов и новых открытий!", 0], [20.7, "Желаю тебе неиссякаемой энергии, хотя, кажется, её у тебя больше, чем у всех нас вместе взятых!", 1], [29.7, "Продолжай удивлять окружающих своим шпагатом!", 2], [34.9, "Пусть Киркоров почаще радует концертами, а любимый киса — своим присутствием!", 1], [42.5, "Спасибо, что научила меня с любопытством смотреть на мир и не бояться пробовать новое.", 0], [50.8, "Оставайся такой же активной, красивой, самостоятельной и неугомонной!", 0], [57.8, "Мы тобой очень гордимся!", 2], [61.4, "Ты у нас единственная и неповторимая!", 2], [66.0, "С юбилеем!", 2]],END=79.5;
 // camera: [time, centre x in the 1280x720 clip, visible width (0 = fill the screen)]
 const CAM=[[632,690],[640,520],[640,520]];
-const HQ=['scene-1-2k.mp4?v=15','scene-2-2k.mp4?v=15','scene-3-2k.mp4?v=15'];if(HQ.length&&navigator.mediaCapabilities&&Math.min(screen.width,screen.height)*(devicePixelRatio||1)>800)navigator.mediaCapabilities.decodingInfo({type:'file',video:{contentType:'video/mp4; codecs="avc1.640032"',width:2560,height:1440,bitrate:6e6,framerate:24}}).then(q=>{if(q.supported&&q.smooth&&q.powerEfficient&&!on)S.forEach((s,k)=>{s.onerror=()=>{const p=!s.paused||k==si;s.onerror=null;s.src=LQ[k];if(p&&on)s.play().catch(()=>{})};s.src=HQ[k]})}).catch(()=>{});
+const HQ=['scene-1-2k.mp4?v=16','scene-2-2k.mp4?v=16','scene-3-2k.mp4?v=16'];if(HQ.length&&navigator.mediaCapabilities&&Math.min(screen.width,screen.height)*(devicePixelRatio||1)>800)navigator.mediaCapabilities.decodingInfo({type:'file',video:{contentType:'video/mp4; codecs="avc1.640032"',width:2560,height:1440,bitrate:6e6,framerate:24}}).then(q=>{if(q.supported&&q.smooth&&q.powerEfficient&&!on)S.forEach((s,k)=>{s.onerror=()=>{const p=!s.paused||k==si;s.onerror=null;s.src=LQ[k];if(p&&on)s.play().catch(()=>{})};s.src=HQ[k]})}).catch(()=>{});
 let ci=-1,si=-1,cam={x:640,k:1,y:0};const big=document.getElementById('big'),B=[...document.querySelectorAll('.b')];
 const ease=q=>q*q*(3-2*q);
 function camera(t,i){const full=Math.min(1280,720*W/H);let w=W<H*1.1?Math.max(full,CAM[i][1]):full,x=W<H*1.1?CAM[i][0]:640;
@@ -92,14 +92,14 @@ camera(t,i);if(n!=ci){ci=n;if(n<V.length-1)big.classList.remove('on');say(V[n]);
 // hearts pile up in the empty strip under the clip; when the strip is full the pile sinks, so it never reaches Galya and the cats
 let U=[],col=[],sink=0,drip=0,uw=0;
 const HS=[['#ffe3ee','#ff7fb2','#c23f8a'],['#ffd3e4','#f2609f','#a52c78'],['#f3e4ff','#c79af0','#8250b5'],['#fff0e2','#f3b8a0','#c47a72'],['#ffeaf3','#f7b3d0','#cf739f']].map(q=>{const o=document.createElement('canvas');o.width=o.height=128;const y=o.getContext('2d');y.translate(64,68);y.shadowColor='rgba(40,5,45,.55)';y.shadowBlur=9;y.shadowOffsetY=3;const G=y.createLinearGradient(-40,-45,35,50);q.forEach((v,i)=>G.addColorStop([0,.45,1][i],v));y.fillStyle=G;y.beginPath();y.moveTo(0,46);y.bezierCurveTo(-72,-4,-46,-56,0,-24);y.bezierCurveTo(46,-56,72,-4,0,46);y.fill();y.shadowColor='transparent';y.fillStyle='rgba(255,255,255,.5)';y.beginPath();y.ellipse(-24,-24,11,6,-.7,0,7);y.fill();return o});
-const room=()=>W<H*1.1?Math.max(0,H-cam.y-720*cam.k):0,CW=5;
+const room=()=>W<H*1.1&&si<1?Math.max(0,H-cam.y-720*cam.k):0,CW=5;
 function clearPile(){U=[];uw=W;sink=0;col=new Float32Array(Math.ceil(W/CW)+1)}
 function drop(px,wait){if(room()<24)return;if(uw!=W)clearPile();const r=Math.min(W,620)*pick([.024,.03,.036,.045,.058])*R(.9,1.1),n=col.length,top=q=>{let m=0;const a0=Math.max(0,(q-r*.6)/CW|0),a1=Math.min(n-1,(q+r*.6)/CW|0);for(let i=a0;i<=a1;i++)m=Math.max(m,col[i]);return m};
 let q=0,best=1e9;for(let i=-14;i<=14;i++){const v=Math.max(r*.8,Math.min(W-r*.8,px+i*r*.55+R(-3,3))),z=top(v)+Math.abs(v-px)*.12;if(z<best){best=z;q=v}}
 const y=top(q)+r*.6;for(let i=0;i<n;i++){const d=(i+.5)*CW-q;if(Math.abs(d)<r)col[i]=Math.max(col[i],y+Math.sqrt(r*r-d*d)*.62)}
 U.push({x:q,h:y,r,rot:R(-.55,.55),c:HS[Math.random()*HS.length|0],t:-(wait||0)});if(U.length>700)U.shift()}
 function pile(dt){const g=room();if(on&&!a.paused&&g>24&&(drip-=dt)<0){drip=R(.75,1.1);drop(R(0,W))}
-if(!U.length)return;let m=0;for(const v of col)if(v>m)m=v;const to=Math.max(0,m-g*.93);sink+=(to-sink)*Math.min(1,dt*7);const roof=H-g;
+if(!U.length)return;let m=0;for(const v of col)if(v>m)m=v;const to=Math.max(0,g?m-g*.93:m+W*.12);sink+=(to-sink)*Math.min(1,dt*7);const roof=H-g;
 for(const p of U){p.t+=dt;if(p.t<0)continue;const y=H-p.h+sink;if(y-p.r>H)continue;const d=Math.max(0,y-roof-p.r),T=Math.sqrt(d/700)+.01,f=Math.min(1,p.t/T),s=p.t-T,z=p.r*(f<1?1:1+.16*Math.sin(s*20)*Math.exp(-s*7))*Math.min(1,.3+p.t*5);
 x.globalAlpha=Math.min(1,p.t*6);x.save();x.translate(p.x,y-d*(1-f*f));x.rotate(p.rot*f);x.drawImage(p.c,-z*1.36,-z*1.44,z*2.72,z*2.72);x.restore()}x.globalAlpha=1}
 function frame(ms){const dt=Math.min(.05,(ms-last)/1000||0);last=ms;x.clearRect(0,0,W,H);if(on)show(a.currentTime);pile(dt);lights(ms,dt);
